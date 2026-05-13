@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Pirate Harbor Treasure Hunt</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="screen-loading" class="screen active">
+    <div class="loading-sea"></div>
+    <div class="loading-content">
+      <div class="compass-ring">
+        <div class="compass-needle"></div>
+        <span class="compass-n">N</span>
+        <span class="compass-s">S</span>
+        <span class="compass-e">E</span>
+        <span class="compass-w">W</span>
+      </div>
+      <p class="loading-text">Preparing your voyage…</p>
+      <div class="loading-bar"><div class="loading-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ===== ENTRY SCREEN ===== -->
+  <div id="screen-entry" class="screen">
+    <div class="entry-sea-bg"></div>
+    <div class="waves-container">
+      <div class="wave wave1"></div>
+      <div class="wave wave2"></div>
+      <div class="wave wave3"></div>
+    </div>
+    <div class="entry-content">
+      <div class="entry-emblem">⚓</div>
+      <h1 class="entry-title">The Pirate Harbor<br><span>Treasure Hunt</span></h1>
+      <p class="entry-subtitle">A journey across the forgotten seas of Kotka</p>
+      <div class="entry-form">
+        <label for="player-name" class="form-label">Enter your name, brave sailor</label>
+        <input type="text" id="player-name" class="form-input" placeholder="Your name…" maxlength="40" autocomplete="off" />
+        <button id="begin-btn" class="btn-primary" onclick="beginJourney()">
+          <span class="btn-icon">⛵</span> Begin Journey
+        </button>
+      </div>
+      <p class="entry-lore">"The sea calls those with courage to seek what others dare not find."</p>
+    </div>
+    <button class="sound-toggle" id="sound-toggle" onclick="toggleSound()" title="Toggle ocean sounds">🔇</button>
+  </div>
+
+  <!-- ===== MAP SCREEN ===== -->
+  <div id="screen-map" class="screen">
+    <div class="map-header">
+      <div class="map-player-info">
+        <span class="map-icon">⚓</span>
+        <span id="map-player-name" class="map-player-name">Captain</span>
+      </div>
+      <div class="map-progress">
+        <span id="progress-text" class="progress-text">Station 1 of 3</span>
+      </div>
+      <button class="sound-toggle-map" onclick="toggleSound()">🔇</button>
+    </div>
+    <canvas id="map-canvas"></canvas>
+    <div class="map-legend">
+      <div class="legend-item"><span class="legend-dot done"></span> Visited</div>
+      <div class="legend-item"><span class="legend-dot active"></span> Current</div>
+      <div class="legend-item"><span class="legend-dot future"></span> Ahead</div>
+    </div>
+  </div>
+
+  <!-- ===== STATION MODAL ===== -->
+  <div id="station-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-glow"></div>
+      <div class="modal-header">
+        <div class="station-icon-wrap" id="modal-station-icon">🏮</div>
+        <h2 class="modal-station-name" id="modal-station-name">Lighthouse of Memory</h2>
+        <p class="modal-story" id="modal-story">The ancient lighthouse keeper guards a secret passage. Prove your worth to proceed.</p>
+      </div>
+      <div class="modal-challenge">
+        <p class="challenge-label">The keeper speaks:</p>
+        <p class="challenge-question" id="modal-question">What is the first month of the year?</p>
+        <input type="text" id="challenge-input" class="challenge-input" placeholder="Your answer…" autocomplete="off" />
+        <div id="challenge-feedback" class="challenge-feedback hidden"></div>
+        <button class="btn-submit" onclick="submitAnswer()">
+          <span>Submit Answer</span> <span class="btn-arrow">→</span>
+        </button>
+      </div>
+      <div class="modal-footer-note">Press Enter to submit</div>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS FLASH ===== -->
+  <div id="success-flash" class="success-flash hidden">
+    <div class="flash-content">
+      <div class="flash-icon">✦</div>
+      <p class="flash-text">Well done, sailor!</p>
+    </div>
+  </div>
+
+  <!-- ===== VICTORY SCREEN ===== -->
+  <div id="screen-victory" class="screen">
+    <div class="victory-sea"></div>
+    <div class="victory-particles" id="victory-particles"></div>
+    <div class="victory-content">
+      <div class="victory-emblem">🏆</div>
+      <h2 class="victory-subtitle">You have completed the</h2>
+      <h1 class="victory-title">Journey of the Harbor</h1>
+      <p class="victory-message">The seas have been conquered. Your courage has been proven,<br><em id="victory-name">brave pirate</em>.</p>
+      <div class="victory-divider">⚓ ✦ ⚓</div>
+      <p class="cert-intro">Your certificate of mastery awaits below.</p>
+      <button class="btn-cert" onclick="downloadCertificate(true)">
+        <span>⬇</span> Download Winner Certificate
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== PARTICIPATION SCREEN ===== -->
+  <div id="screen-participation" class="screen">
+    <div class="participation-sea"></div>
+    <div class="participation-content">
+      <div class="participation-emblem">⚓</div>
+      <h2 class="participation-subtitle">You participated in the</h2>
+      <h1 class="participation-title">Journey of the Harbor</h1>
+      <p class="participation-message">Every great sailor begins somewhere. The sea remembers your name,<br><em id="participation-name">brave traveler</em>.</p>
+      <div class="participation-divider">~ ✦ ~</div>
+      <button class="btn-cert participation" onclick="downloadCertificate(false)">
+        <span>⬇</span> Download Participation Certificate
+      </button>
+      <button class="btn-retry" onclick="restartGame()">Try the Journey Again</button>
+    </div>
+  </div>
+
+  <!-- Hidden canvas for certificate generation -->
+  <canvas id="cert-canvas" style="display:none;"></canvas>
+
+  <!-- Audio -->
+  <audio id="ocean-audio" loop>
+    <source src="data:audio/wav;base64," type="audio/wav" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
